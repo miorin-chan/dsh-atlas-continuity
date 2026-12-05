@@ -3,7 +3,6 @@ import { readFile, realpath, stat } from 'node:fs/promises'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
-import { parse } from 'yaml'
 
 const root = new URL('../', import.meta.url)
 const members = [
@@ -13,6 +12,77 @@ const members = [
 ]
 
 const read = (path: string) => readFile(new URL(path, root), 'utf8')
+
+type PatchRow = {
+  id: string
+  name: string
+  disabled?: boolean
+  config?: Record<string, boolean | string>
+}
+
+function unquote(value: string): string {
+  return value.trim().replace(/^['"]|['"]$/gu, '')
+}
+
+function parseScalar(value: string): boolean | string {
+  const trimmed = value.trim()
+  if (trimmed === 'true') return true
+  if (trimmed === 'false') return false
+  return unquote(trimmed)
+}
+
+function parseInsertRows(patch: string): PatchRow[] {
+  const rows: PatchRow[] = []
+  let current: PatchRow | undefined
+  let inConfig = false
+  let configIndent = 0
+  let sawInsert = false
+
+  for (const rawLine of patch.split(/\r?\n/u)) {
+    const line = rawLine.trim()
+    if (line === '' || line.startsWith('#')) continue
+    if (line === '- insert:') {
+      sawInsert = true
+      continue
+    }
+    const indent = rawLine.length - rawLine.trimStart().length
+    const idMatch = line.match(/^- id:\s*(.+)$/u)
+    if (idMatch) {
+      if (current !== undefined) rows.push(current)
+      current = { id: unquote(idMatch[1]!), name: '' }
+      inConfig = false
+      continue
+    }
+    if (current === undefined) continue
+    if (inConfig && indent > configIndent) {
+      const entryMatch = line.match(/^([^:]+):\s*(.+)$/u)
+      if (entryMatch) {
+        current.config ??= {}
+        current.config[entryMatch[1]!.trim()] = parseScalar(entryMatch[2]!)
+      }
+      continue
+    }
+    inConfig = false
+    const nameMatch = line.match(/^name:\s*(.+)$/u)
+    if (nameMatch) {
+      current.name = unquote(nameMatch[1]!)
+      continue
+    }
+    const disabledMatch = line.match(/^disabled:\s*(true|false)$/u)
+    if (disabledMatch) {
+      current.disabled = disabledMatch[1] === 'true'
+      continue
+    }
+    if (line === 'config:') {
+      inConfig = true
+      configIndent = indent
+      current.config = {}
+    }
+  }
+  assert.equal(sawInsert, true, 'cordis.patch.yml should contain - insert:')
+  if (current !== undefined) rows.push(current)
+  return rows
+}
 
 test('inserts the three member plugin rows in order plus the aggregate runtime row', async () => {
   const manifest = JSON.parse(await read('package.json'))
@@ -30,17 +100,15 @@ test('inserts the three member plugin rows in order plus the aggregate runtime r
     plugins: names,
     defaults: Object.fromEntries(members.map(({ id, enabled }) => [`@miorin/${id}`, enabled])),
   })
-  assert.deepEqual(parse(await read(manifest.dsh.bundle.patch)), [{
-    insert: [
-      ...members.map(({ id, enabled, ...fields }, index) => ({
-        id,
-        name: names[index],
-        ...(enabled ? {} : { disabled: true }),
-        ...fields,
-      })),
-      { id: 'dsh-atlas-continuity', name: '@miorin/dsh-atlas-continuity' },
-    ],
-  }])
+  assert.deepEqual(parseInsertRows(await read(manifest.dsh.bundle.patch)), [
+    ...members.map(({ id, enabled, ...fields }, index) => ({
+      id,
+      name: names[index],
+      ...(enabled ? {} : { disabled: true }),
+      ...fields,
+    })),
+    { id: 'dsh-atlas-continuity', name: '@miorin/dsh-atlas-continuity' },
+  ])
 })
 
 for (const { id } of members) {
