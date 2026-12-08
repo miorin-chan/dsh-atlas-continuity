@@ -84,9 +84,9 @@
     }
   },
   "dependencies": {
-    "@miorin/dsh-vcs-panel": "0.1.4",
-    "@miorin/dsh-sideby-note": "0.1.1",
-    "@miorin/dsh-resonance": "link:../dsh-resonance"
+    "@miorin/dsh-vcs-panel": "0.1.5",
+    "@miorin/dsh-sideby-note": "0.1.2",
+    "@miorin/dsh-resonance": "0.1.0"
   },
   "publishConfig": {
     "access": "public",

@@ -3,6 +3,7 @@ allowBuilds:
   'esbuild@0.28.2': false
 
 minimumReleaseAgeExclude:
-  - '@miorin/dsh-sideby-note@0.1.1'
-  - '@miorin/dsh-vcs-panel@0.1.4'
+  - '@miorin/dsh-sideby-note@0.1.1 || 0.1.2'
+  - '@miorin/dsh-vcs-panel@0.1.4 || 0.1.5'
   - '@miorin/dsh-aggregate@0.1.0'
+  - '@miorin/dsh-resonance@0.1.0'
