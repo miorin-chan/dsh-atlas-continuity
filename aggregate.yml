@@ -4,15 +4,15 @@ private: false
 description: 'Review repository changes and history, keep workspace notes while the agent works, and optionally enable Resonance mode for spatial co-reading.'
 license: MIT
 engines:
-  dsh: '>=0.2.3-alpha.4 <0.2.4-0'
+  dsh: '>=0.3.0-alpha.1 <0.3.1-0'
   node: '^22.18.0 || >=24.11.0'
 plugins:
   - name: '@miorin/dsh-vcs-panel'
-    spec: 0.1.6
+    spec: link:../dsh-vcs-panel
     enabled: true
   - name: '@miorin/dsh-sideby-note'
-    spec: 0.1.3
+    spec: link:../dsh-sideby-note
     enabled: true
   - name: '@miorin/dsh-resonance'
-    spec: 0.1.1
+    spec: link:../dsh-resonance
     enabled: false
