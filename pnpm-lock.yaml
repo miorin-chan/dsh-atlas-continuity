@@ -25,8 +25,8 @@ importers:
         specifier: 0.3.0-alpha.1
         version: 0.3.0-alpha.1(@deepseek-ai/cordis@4.2.0-alpha.4)
       '@miorin/dsh-aggregate':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: link:../../packages/dsh-aggregate
+        version: link:../../packages/dsh-aggregate
       '@types/node':
         specifier: 22.20.5
         version: 22.20.5
@@ -215,11 +215,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@miorin/dsh-aggregate@0.1.0':
-    resolution: {integrity: sha512-NmLppV4XcK2+Au6yEg+uSzvKOTdc6rda9yDCSNhHH3pc5FYvI9WpE/KcEffvMZnXt26j04c35ku9ZdloaayP7w==}
-    engines: {node: ^22.18.0 || >=24.11.0}
-    hasBin: true
-
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -329,8 +324,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
-
-  '@miorin/dsh-aggregate@0.1.0': {}
 
   '@standard-schema/spec@1.1.0': {}
 
