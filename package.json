@@ -47,8 +47,8 @@
     "prepublishOnly": "dsh-aggregate verify-release . && npm run build"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.4",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-alpha.1",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.3",
     "@miorin/dsh-aggregate": "0.1.1",
     "@types/node": "22.20.5",
     "esbuild": "0.28.2",
@@ -84,9 +84,9 @@
     }
   },
   "dependencies": {
-    "@miorin/dsh-vcs-panel": "0.1.7",
+    "@miorin/dsh-resonance": "0.1.2",
     "@miorin/dsh-sideby-note": "0.1.4",
-    "@miorin/dsh-resonance": "0.1.2"
+    "@miorin/dsh-vcs-panel": "0.1.7"
   },
   "publishConfig": {
     "access": "public",
