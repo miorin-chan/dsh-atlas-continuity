@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-atlas-continuity",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "type": "module",
   "description": "Review repository changes and history, keep workspace notes while the agent works, and optionally enable Resonance mode for spatial co-reading.",
@@ -62,12 +62,12 @@
       "version": 1,
       "runtimeRowId": "dsh-atlas-continuity",
       "plugins": [
-        "@miorin/dsh-vcs-panel",
+        "@miorin/dsh-repo-atelier",
         "@miorin/dsh-sideby-note",
         "@miorin/dsh-resonance"
       ],
       "defaults": {
-        "@miorin/dsh-vcs-panel": true,
+        "@miorin/dsh-repo-atelier": true,
         "@miorin/dsh-sideby-note": true,
         "@miorin/dsh-resonance": false
       }
@@ -84,9 +84,9 @@
     }
   },
   "dependencies": {
+    "@miorin/dsh-repo-atelier": "0.1.8",
     "@miorin/dsh-resonance": "0.1.2",
-    "@miorin/dsh-sideby-note": "0.1.4",
-    "@miorin/dsh-vcs-panel": "0.1.7"
+    "@miorin/dsh-sideby-note": "0.1.4"
   },
   "publishConfig": {
     "access": "public",

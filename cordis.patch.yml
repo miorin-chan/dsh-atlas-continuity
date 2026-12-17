@@ -2,9 +2,9 @@
 # Regenerate the patch after editing aggregate.yml.
 
 - insert:
-    # @miorin/dsh-vcs-panel
+    # @miorin/dsh-repo-atelier
     - id: dsh-vcs-panel
-      name: '@miorin/dsh-vcs-panel'
+      name: '@miorin/dsh-repo-atelier'
       config:
         enabled: true
     # @miorin/dsh-sideby-note

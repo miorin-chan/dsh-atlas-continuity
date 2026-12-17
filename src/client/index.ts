@@ -4,12 +4,12 @@ import { createAggregateClient } from '@miorin/dsh-aggregate/client'
 const runtime = createAggregateClient({
   bundleName: "@miorin/dsh-atlas-continuity",
   members: [
-    "@miorin/dsh-vcs-panel",
+    "@miorin/dsh-repo-atelier",
     "@miorin/dsh-sideby-note",
     "@miorin/dsh-resonance",
   ],
   defaults: {
-    "@miorin/dsh-vcs-panel": true,
+    "@miorin/dsh-repo-atelier": true,
     "@miorin/dsh-sideby-note": true,
     "@miorin/dsh-resonance": false,
   },

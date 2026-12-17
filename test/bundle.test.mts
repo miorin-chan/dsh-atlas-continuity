@@ -6,9 +6,9 @@ import vm from 'node:vm'
 
 const root = new URL('../', import.meta.url)
 const members = [
-  { id: 'dsh-vcs-panel', enabled: true, config: { enabled: true } },
-  { id: 'dsh-sideby-note', enabled: true },
-  { id: 'dsh-resonance', enabled: false },
+  { id: 'dsh-vcs-panel', name: '@miorin/dsh-repo-atelier', dir: 'dsh-repo-atelier', enabled: true, config: { enabled: true } },
+  { id: 'dsh-sideby-note', name: '@miorin/dsh-sideby-note', dir: 'dsh-sideby-note', enabled: true },
+  { id: 'dsh-resonance', name: '@miorin/dsh-resonance', dir: 'dsh-resonance', enabled: false },
 ]
 
 const read = (path: string) => readFile(new URL(path, root), 'utf8')
@@ -86,7 +86,7 @@ function parseInsertRows(patch: string): PatchRow[] {
 
 test('inserts the three member plugin rows in order plus the aggregate runtime row', async () => {
   const manifest = JSON.parse(await read('package.json'))
-  const names = members.map(({ id }) => `@miorin/${id}`)
+  const names = members.map(({ name }) => name)
   assert.notEqual(manifest.private, true)
   assert.equal(manifest.publishConfig?.access, 'public')
   assert.equal(manifest.exports['.'], './index.js')
@@ -98,12 +98,12 @@ test('inserts the three member plugin rows in order plus the aggregate runtime r
     version: 1,
     runtimeRowId: 'dsh-atlas-continuity',
     plugins: names,
-    defaults: Object.fromEntries(members.map(({ id, enabled }) => [`@miorin/${id}`, enabled])),
+    defaults: Object.fromEntries(members.map(({ name, enabled }) => [name, enabled])),
   })
   assert.deepEqual(parseInsertRows(await read(manifest.dsh.bundle.patch)), [
-    ...members.map(({ id, enabled, ...fields }, index) => ({
+    ...members.map(({ id, name, dir: _dir, enabled, ...fields }) => ({
       id,
-      name: names[index],
+      name,
       ...(enabled ? {} : { disabled: true }),
       ...fields,
     })),
@@ -111,14 +111,13 @@ test('inserts the three member plugin rows in order plus the aggregate runtime r
   ])
 })
 
-for (const { id } of members) {
-  const name = `@miorin/${id}`
+for (const { id, name, dir } of members) {
   test(`resolves ${name} runtime exports`, async () => {
     const pkg = JSON.parse(await read('package.json'))
     const spec = pkg.dependencies?.[name]
     const installed = await realpath(new URL(`node_modules/${name}/`, root))
     if (typeof spec === 'string' && spec.startsWith('link:')) {
-      const checkout = await realpath(new URL(`../${id}/`, root))
+      const checkout = await realpath(new URL(`../${dir}/`, root))
       assert.equal(installed, checkout)
     }
     const manifest = JSON.parse(await read(`node_modules/${name}/package.json`))

@@ -8,15 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@miorin/dsh-repo-atelier':
+        specifier: 0.1.8
+        version: 0.1.8
       '@miorin/dsh-resonance':
         specifier: 0.1.2
         version: 0.1.2
       '@miorin/dsh-sideby-note':
         specifier: 0.1.4
         version: 0.1.4
-      '@miorin/dsh-vcs-panel':
-        specifier: 0.1.7
-        version: 0.1.7
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: 4.2.1
@@ -220,6 +220,10 @@ packages:
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
+  '@miorin/dsh-repo-atelier@0.1.8':
+    resolution: {integrity: sha512-7Em3rxpshJ96GWK+sDMTOzrnsaDsiXicjv/jbd6vbAZYYNcdazANy8eu698doE1dH+kjC7Q4BHAn9QIkai0/eQ==}
+    engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0'}
+
   '@miorin/dsh-resonance@0.1.2':
     resolution: {integrity: sha512-HpXgf49E2V/6/em7B0r8aIQVRomUdi0qhIKrt71LgVimfftz+DERy7ciS+pscfAYlKmZWQYT5nfvDG6hroNh7w==}
     engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0', node: '>=24'}
@@ -228,10 +232,6 @@ packages:
     resolution: {integrity: sha512-aZXQpLI6+Dx7fpJgZmDaf+QTJeX0Mxa5vEUJsiRLMFFnQXpcigi40Xk1U1nnOIxCTXGi+glbxiXt60M2pfa/gw==}
     engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0', node: ^22.18.0 || >=24.11.0}
     hasBin: true
-
-  '@miorin/dsh-vcs-panel@0.1.7':
-    resolution: {integrity: sha512-Ee0S1B1UBecISR4QpJHrqRUvVWZPxxM7UUf2RWRYDkQYRH0xqbhQbh+fEaTwE45xZymhkghpZ7Jyqg+GwsbvuA==}
-    engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0'}
 
   '@napi-rs/canvas-android-arm64@1.2.0':
     resolution: {integrity: sha512-Ya2Db4BrwM5WnQtdmA2iOw5O2yZ9vcd5fuX9GjlkQ3k87iWzDUxnijVz11IJrF8c+xBxUHzEgENXmA1yPdnZ2g==}
@@ -442,6 +442,8 @@ snapshots:
 
   '@miorin/dsh-aggregate@0.1.1': {}
 
+  '@miorin/dsh-repo-atelier@0.1.8': {}
+
   '@miorin/dsh-resonance@0.1.2':
     dependencies:
       pdfjs-dist: 6.3.289
@@ -453,8 +455,6 @@ snapshots:
   '@miorin/dsh-sideby-note@0.1.4':
     dependencies:
       zod: 4.6.7
-
-  '@miorin/dsh-vcs-panel@0.1.7': {}
 
   '@napi-rs/canvas-android-arm64@1.2.0':
     optional: true
