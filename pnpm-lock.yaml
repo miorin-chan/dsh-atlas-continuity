@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@miorin/dsh-repo-atelier':
-        specifier: 0.1.8
-        version: 0.1.8
+        specifier: 0.1.9
+        version: 0.1.9
       '@miorin/dsh-resonance':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.3
+        version: 0.1.3
       '@miorin/dsh-sideby-note':
-        specifier: 0.1.4
-        version: 0.1.4
+        specifier: 0.1.5
+        version: 0.1.5
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: 4.2.1
@@ -220,16 +220,16 @@ packages:
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
-  '@miorin/dsh-repo-atelier@0.1.8':
-    resolution: {integrity: sha512-7Em3rxpshJ96GWK+sDMTOzrnsaDsiXicjv/jbd6vbAZYYNcdazANy8eu698doE1dH+kjC7Q4BHAn9QIkai0/eQ==}
+  '@miorin/dsh-repo-atelier@0.1.9':
+    resolution: {integrity: sha512-Rfm4JfHjXGyGAR79X8+P0os4f6kRp1c7BWLXIEgiHPbeEhCCZd0UP5uY/eSoGDk/o5DRYiTtZItz6UcT1ulf9g==}
     engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0'}
 
-  '@miorin/dsh-resonance@0.1.2':
-    resolution: {integrity: sha512-HpXgf49E2V/6/em7B0r8aIQVRomUdi0qhIKrt71LgVimfftz+DERy7ciS+pscfAYlKmZWQYT5nfvDG6hroNh7w==}
+  '@miorin/dsh-resonance@0.1.3':
+    resolution: {integrity: sha512-/7v5VRZDRyLRzbim47puEkJiCMX9hmc2Lf8IoiLw7FLSLA1IZ6vb6/lPo2PbpJi9A+YRkkhe6HCGnVBlUljMdw==}
     engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0', node: '>=24'}
 
-  '@miorin/dsh-sideby-note@0.1.4':
-    resolution: {integrity: sha512-aZXQpLI6+Dx7fpJgZmDaf+QTJeX0Mxa5vEUJsiRLMFFnQXpcigi40Xk1U1nnOIxCTXGi+glbxiXt60M2pfa/gw==}
+  '@miorin/dsh-sideby-note@0.1.5':
+    resolution: {integrity: sha512-o8VnnbrSZ6o1UaOz6JDXFxBnTK0Nbc8R7ukjlCL4A8EIaofhh+hIjbnJppFuY8lKSXIVA3UAeHkQ3LFvbjWGdQ==}
     engines: {dsh: '>=0.3.0-alpha.1 <0.3.1-0', node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
@@ -442,9 +442,9 @@ snapshots:
 
   '@miorin/dsh-aggregate@0.1.1': {}
 
-  '@miorin/dsh-repo-atelier@0.1.8': {}
+  '@miorin/dsh-repo-atelier@0.1.9': {}
 
-  '@miorin/dsh-resonance@0.1.2':
+  '@miorin/dsh-resonance@0.1.3':
     dependencies:
       pdfjs-dist: 6.3.289
       unpdf: 2.2.2(@napi-rs/canvas@1.2.0)(pdfjs-dist@6.3.289)
@@ -452,7 +452,7 @@ snapshots:
     optionalDependencies:
       '@napi-rs/canvas': 1.2.0
 
-  '@miorin/dsh-sideby-note@0.1.4':
+  '@miorin/dsh-sideby-note@0.1.5':
     dependencies:
       zod: 4.6.7
 
